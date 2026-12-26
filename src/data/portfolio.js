@@ -1,0 +1,17 @@
+export const portfolio = [
+  { id: 6, height: 960, alt: 'Detalle del rostro de Zeus y el cuervo tatuados en el brazo' },
+  { id: 'manga-zeus', height: 1920, caption: 'Zeus y el cuervo · Manga en black & grey', alt: 'Manga de Zeus con un cuervo en el brazo, en black & grey' },
+  { id: 1, height: 1706, caption: 'Tiburones y sombras', alt: 'Dos tiburones tatuados con sus sombras' },
+  { id: 3, height: 1280, caption: 'Rostro y paloma · Realismo en el brazo', alt: 'Composición realista en el brazo con rostro y paloma' },
+  { id: 8, height: 1280, caption: 'Ojo y escamas de reptil', alt: 'Tatuaje de un ojo y dientes con textura de reptil' },
+  { id: 9, height: 1280, caption: 'El retrato sonriente', alt: 'Retrato tatuado de un personaje sonriente en la pierna' },
+  { id: 10, height: 1280, caption: 'Lettering ornamental en el pie', alt: 'Tatuaje de letras ornamentales en el pie' },
+  { id: 'antebrazo-realista', height: 1280, caption: 'Mano y pistola · Realismo en el antebrazo', alt: 'Tatuaje realista de una mano sujetando una pistola entre sombras en el antebrazo' },
+  { id: 11, height: 1440, caption: 'Retrato de mujer con motivos animales', alt: 'Retrato de mujer con motivos animales tatuado en la pierna' },
+  { id: 'b-03', height: 1280, caption: 'Dos rostros frente a frente', alt: 'Dos retratos tatuados frente a frente en el pecho' },
+  { id: 'b-06', height: 1280, caption: 'Figuras clásicas en el brazo', alt: 'Composición de figuras clásicas tatuada en el brazo' },
+  { id: 'b-07', height: 1280, caption: 'Leopardo entre flores', alt: 'Leopardo y flores tatuados en el brazo' },
+  { id: 'b-08', height: 1280, caption: 'Figura de fantasía', alt: 'Figura de fantasía tatuada en el brazo' },
+  { id: 'b-09', height: 1280, caption: 'Figura con los ojos vendados', alt: 'Figura con los ojos vendados tatuada en el brazo' },
+  { id: 'b-10', height: 1280, caption: 'Corazón y espada', alt: 'Corazón atravesado por una espada tatuado en el antebrazo' },
+];

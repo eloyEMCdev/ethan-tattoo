@@ -1,0 +1,34 @@
+---
+import InstagramIcon from '../assets/icons/instagram.svg';
+import WhatsAppIcon from '../assets/icons/whatsapp.svg';
+const { instagram, whatsapp } = Astro.props;
+---
+<dialog class="photo-viewer" aria-label="Visor de fotografías">
+  <div class="viewer-controls">
+    <button type="button" aria-label="Cerrar" title="Cerrar" autofocus>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+    <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Consultar a Ethan por WhatsApp (nueva pestaña)" title="Consultar por WhatsApp" class="whatsapp-ring">
+      <WhatsAppIcon width="21" height="21" aria-hidden="true" />
+    </a>
+    <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Ver a Ethan en Instagram (nueva pestaña)" title="Ver en Instagram" class="instagram-ring">
+      <InstagramIcon width="21" height="21" aria-hidden="true" />
+    </a>
+  </div>
+  <img alt="" />
+</dialog>
+<script is:inline src="/scripts/photo-viewer.js"></script>
+<style>
+.photo-viewer{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:1rem;border:0;background:#171715;color:#fff;overflow:auto}
+.photo-viewer::backdrop{background:#000d}
+.photo-viewer[open]{display:flex;flex-direction:column;gap:.5rem}
+.viewer-controls{display:flex;align-items:center;gap:.5rem}
+.viewer-controls button{margin-inline-end:auto}
+.viewer-controls :is(button,a){display:grid;place-items:center;box-sizing:border-box;width:46px;height:46px;padding:0;border:1px solid #524d47;border-radius:50%;background:#242320;color:#eee8df;cursor:pointer}
+.viewer-controls :is(button,a):hover{background:#39342e;color:#fff}
+.viewer-controls .whatsapp-ring{border:2px solid #25d366}
+.viewer-controls .instagram-ring{border:2px solid transparent;background:linear-gradient(var(--ring-center,#242320),var(--ring-center,#242320)) padding-box,linear-gradient(35deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5) border-box}
+.viewer-controls .instagram-ring:hover{--ring-center:#39342e}
+.viewer-controls :focus-visible{outline:2px solid #e8ad79;outline-offset:3px}
+.photo-viewer img{display:block;width:100%;min-height:0;flex:1;object-fit:contain}
+</style>

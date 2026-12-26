@@ -1,0 +1,37 @@
+---
+const variants = {
+  sleeve: ['manga-zeus', 'Zeus y el cuervo en el brazo de Adil', 'Decide qué se verá de frente y qué aparecerá al girar el brazo.'],
+  leg: ['11', 'Detalle de un retrato tatuado en la pierna, no una pierna completa', 'Del muslo al tobillo: piensa en la pierna de frente, de lado y por detrás.'],
+  back: ['', '', 'Una composición para la espalda se piensa también desde lejos.'],
+  settled: ['', '', 'Dos fotografías solo cuentan una historia si se pueden comparar.'],
+  contrast: ['', '', 'La referencia del diseño y la referencia de contraste no tienen por qué ser la misma foto.'],
+  care: ['3', 'Rostro y paloma tatuados en el brazo', 'Antes de la primera ducha: qué hacer al llegar a casa.'],
+  pain: ['8', 'Detalle de un ojo tatuado', 'La zona, la duración y las pausas de tu primera sesión.'],
+  healing: ['b-07', 'Leopardo y flores en un mismo tatuaje', 'Qué observar en la piel, más allá del calendario.'],
+  lettering: ['10', 'Letras ornamentales en el pie', 'Una palabra, sus remates y el espacio que necesita en la piel.'],
+  first: ['/portfolio/primer-tatuaje-reel.webp', 'Ethan explica tres decisiones antes del primer tatuaje', 'Diseño, estilo y tiempo: tres consejos de Ethan para tu primera pieza.'],
+  adil: ['/portfolio/adil-reel.webp', 'Adil cuenta la historia de su manga', 'Tres figuras para contar una vida en el brazo. Escucha a Adil en la publicación original.'],
+};
+const { variant, title, eyebrow } = Astro.props;
+const [image, alt, intro] = variants[variant];
+const reel = { adil: 'DhGRyVdt5fl', first: 'Df18SeAqRMM' }[variant];
+---
+<section class="hero" data-hero={variant}>
+<div class="heading"><p class="eyebrow">{eyebrow}</p><h1>{title}</h1><p class="dek">{intro}</p></div>
+{reel ? <a class="poster" href={`https://www.instagram.com/reel/${reel}/`} target="_blank" rel="noopener noreferrer" aria-label={`Ver en Instagram: ${alt} (nueva pestaña)`}>
+<img src={image} width="360" height="640" alt={alt} /><span class="play"><svg aria-hidden="true" width="33" height="33" viewBox="0 0 24 24"><path fill="white" d="M5 2v20l16-10z"/></svg></span>
+</a> : !image ? <div class="study" aria-hidden="true">{variant === 'back' ? <svg viewBox="0 0 320 110" fill="none" stroke="currentColor"><path d="M92 18Q119 25 139 12M181 12Q201 25 228 18L219 52Q205 73 207 97Q160 109 113 97Q115 73 101 52ZM92 18L101 52M160 18V97" /><path stroke-dasharray="3 5" d="M108 38L205 83M113 83L211 38"/></svg> : <div class="tones">{['#211f1e','#45403c','#756c62','#a29586','#d7c8b7'].map(color => <span style={`background:${color}`} />)}</div>}</div> : <div class="picture"><img src={`/portfolio/${image}-960.webp`} srcset={`/portfolio/${image}-480.webp 480w, /portfolio/${image}-960.webp 960w`} sizes="(max-width:600px) 88vw, 520px" alt={alt} />{variant === 'healing' && <img src="/portfolio/b-07-480.webp" alt="" />}</div>}
+</section>
+<style>
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(1.5rem,5vw,4rem) 5%;background:#1d1c19}
+.hero h1{max-width:20ch;font-size:clamp(2.4rem,5.6vw,4.8rem);margin:.2em auto}
+.dek{max-width:49ch;margin:1rem auto 1.5rem}.picture,.poster{width:min(100%,520px);display:block}.picture img,.poster img{width:100%;height:auto;display:block}
+.poster{position:relative;width:min(78%,280px);border-radius:4px;overflow:hidden}.play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:66px;height:66px;border-radius:50%;border:2px solid white;background:#e43830;box-shadow:0 2px 12px #0006}.play svg{margin-left:4px}.poster:hover .play,.poster:focus-visible .play{background:#be2921}
+[data-hero=care],[data-hero=lettering]{background:#eae3d8;color:#221f1c}[data-hero=care] .eyebrow,[data-hero=lettering] .eyebrow{color:#784d31}[data-hero=care] img{aspect-ratio:2.5;object-fit:cover}
+[data-hero=pain] .picture{width:min(58%,260px);border:1px solid #c49873;border-radius:50%;padding:7px}[data-hero=pain] img{aspect-ratio:1;border-radius:50%;object-fit:cover}
+[data-hero=healing] .picture{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,640px)}[data-hero=healing] img{aspect-ratio:4/3;object-fit:cover;object-position:center 25%}[data-hero=healing] img+img{object-position:center 85%}
+[data-hero=lettering] .picture{order:-1;width:min(65%,270px);margin-bottom:1.5rem;border:7px solid white;transform:rotate(-3deg)}[data-hero=lettering] img{aspect-ratio:4/3;object-fit:cover}
+[data-hero=sleeve] .picture,[data-hero=leg] .picture{width:min(68%,275px)}[data-hero=sleeve] img,[data-hero=leg] img{max-height:52vh;object-fit:contain}
+.study{width:min(100%,360px);color:#e2bf9e}.study svg{width:100%;height:auto}.tones{height:3.5rem;display:flex}.tones span{flex:1}
+[data-hero=contrast]{background:#eae3d8;color:#221f1c}[data-hero=contrast] .eyebrow{color:#784d31}[data-hero=contrast] .tones{border-radius:2rem;overflow:hidden}
+</style>
